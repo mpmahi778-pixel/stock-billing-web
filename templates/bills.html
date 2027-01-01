@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Transaction & Bill History</h4>
+  <span class="badge bg-success fs-6">All-Time Sales: Rs. {{ "%.2f"|format(all_time_revenue) }}</span>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-striped align-middle mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th>Bill ID</th>
+          <th>Date</th>
+          <th>Item Code</th>
+          <th>Product Name</th>
+          <th>Qty Sold</th>
+          <th>Unit Price</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in bills %}
+        <tr>
+          <td>#{{ b.id }}</td>
+          <td>{{ b.bill_date }}</td>
+          <td>{{ b.code }}</td>
+          <td class="fw-semibold">{{ b.name }}</td>
+          <td>{{ b.qty }}</td>
+          <td>Rs. {{ "%.2f"|format(b.price) }}</td>
+          <td class="fw-bold text-success">Rs. {{ "%.2f"|format(b.total) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">No bills recorded yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
